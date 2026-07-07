@@ -1,0 +1,51 @@
+cmake_minimum_required(VERSION 3.15)
+project(Simulator)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+
+
+find_package(ITK CONFIG REQUIRED COMPONENTS
+    ITKCommon
+    ITKIOImageBase
+    ITKIOGDCM
+)
+
+include(${ITK_USE_FILE})
+
+find_package(glfw3 CONFIG REQUIRED)
+
+add_executable(Simulator
+    src/main.cpp
+    src/mainHelpers.cpp
+    src/shader.cpp
+    src/handle_input.cpp
+    src/handle_dicom.cpp
+    src/glad.c
+
+    # imgui
+    imgui/imgui.cpp
+    imgui/imgui_draw.cpp
+    imgui/imgui_tables.cpp
+    imgui/imgui_widgets.cpp
+    imgui/backends/imgui_impl_glfw.cpp
+    imgui/backends/imgui_impl_opengl3.cpp
+)
+
+
+target_compile_definitions(Simulator PRIVATE
+    SIM_PROJECT_ROOT="${CMAKE_SOURCE_DIR}"
+)
+
+
+target_include_directories(Simulator PRIVATE include imgui imgui/backends)
+
+target_link_libraries(Simulator PRIVATE
+    ITKCommon
+    ITKIOImageBase
+    ITKIOGDCM
+    glfw
+    opengl32
+    gdi32
+)

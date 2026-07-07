@@ -1,0 +1,9 @@
+.vscode/
+build/
+imgui/
+include/
+vcpkg/
+imgui.ini
+
+src/20010101
+src/AnonymizedCT
