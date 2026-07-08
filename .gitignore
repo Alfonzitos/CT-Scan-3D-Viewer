@@ -7,3 +7,4 @@ imgui.ini
 
 src/20010101
 src/AnonymizedCT
+src/glad.c
